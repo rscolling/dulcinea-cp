@@ -1,0 +1,197 @@
+{
+  "application": {
+    "name": "Hana Berg",
+    "requested_privileges": [
+      "Internal Medicine — Admit",
+      "EGD",
+      "Colonoscopy",
+      "ERCP"
+    ],
+    "specialty": "Gastroenterology"
+  },
+  "credentials": [
+    {
+      "_source": {
+        "locator": "REG-88421",
+        "reachable": true,
+        "record": {
+          "degree": "MD",
+          "institution": "Stonebridge University SOM",
+          "year": 2008
+        }
+      },
+      "claimed_value": {
+        "degree": "MD",
+        "institution": "Stonebridge University SOM",
+        "year": 2008
+      },
+      "issuing_body": "education_institution",
+      "type": "medical_degree"
+    },
+    {
+      "_source": {
+        "locator": "GME-2011-014",
+        "reachable": true,
+        "record": {
+          "completed": 2011,
+          "program": "Cedar Valley Internal Medicine"
+        }
+      },
+      "claimed_value": {
+        "completed": 2011,
+        "program": "Cedar Valley Internal Medicine"
+      },
+      "issuing_body": "residency_program",
+      "type": "residency"
+    },
+    {
+      "_source": {
+        "locator": "GME-2014-203",
+        "reachable": true,
+        "record": {
+          "completed": 2014,
+          "program": "Lakeshore Gastroenterology"
+        }
+      },
+      "claimed_value": {
+        "completed": 2014,
+        "program": "Lakeshore Gastroenterology"
+      },
+      "issuing_body": "residency_program",
+      "type": "fellowship"
+    },
+    {
+      "_source": {
+        "locator": "NCMB-58102",
+        "reachable": true,
+        "record": {
+          "number": "NC-58102",
+          "state": "NC",
+          "status": "active"
+        }
+      },
+      "claimed_value": {
+        "number": "NC-58102",
+        "state": "NC",
+        "status": "active"
+      },
+      "issuing_body": "state_medical_board",
+      "type": "state_license"
+    },
+    {
+      "_source": {
+        "locator": "DEA-BQ1234563",
+        "reachable": true,
+        "record": {
+          "number": "BQ1234563",
+          "schedules": [
+            "II",
+            "III",
+            "IV",
+            "V"
+          ],
+          "status": "active"
+        }
+      },
+      "claimed_value": {
+        "number": "BQ1234563",
+        "schedules": [
+          "II",
+          "III",
+          "IV",
+          "V"
+        ],
+        "status": "active"
+      },
+      "issuing_body": "DEA",
+      "type": "dea_registration"
+    },
+    {
+      "_source": {
+        "locator": "ABMS-IM-7741",
+        "reachable": true,
+        "record": {
+          "board": "ABIM Internal Medicine",
+          "status": "certified"
+        }
+      },
+      "claimed_value": {
+        "board": "ABIM Internal Medicine",
+        "status": "certified"
+      },
+      "issuing_body": "ABMS",
+      "type": "board_certification"
+    },
+    {
+      "_source": {
+        "locator": "ABMS-GI-9920",
+        "reachable": true,
+        "record": {
+          "board": "ABIM Gastroenterology",
+          "status": "certified"
+        }
+      },
+      "claimed_value": {
+        "board": "ABIM Gastroenterology",
+        "status": "certified"
+      },
+      "issuing_body": "ABMS",
+      "type": "board_certification"
+    },
+    {
+      "_source": {
+        "locator": "HR-NOV-3318",
+        "reachable": true,
+        "record": {
+          "employer": "Northgate Health",
+          "role": "Attending",
+          "years": "2014-2019"
+        }
+      },
+      "claimed_value": {
+        "employer": "Northgate Health",
+        "role": "Attending",
+        "years": "2014-2019"
+      },
+      "issuing_body": "prior_employer",
+      "type": "employment"
+    }
+  ],
+  "intake": {
+    "missing_required": [],
+    "work_history_gaps": []
+  },
+  "manifest": {
+    "expected_intake": "YES",
+    "expected_privilege": "DEFER_FPPE_PLAN",
+    "expected_psv": {
+      "DISCREPANCY": 0,
+      "UNREACHABLE": 0,
+      "VERIFIED": 8
+    },
+    "expected_recommendation": "DEFER_FPPE_PLAN",
+    "expected_screening": {
+      "advisory": [],
+      "hard_stops": [],
+      "red_flags": []
+    },
+    "persona": "privilege_gap_fppe",
+    "planted_issues": [
+      "Requests ERCP with no verified advanced-endoscopy training — privilege gap → FPPE"
+    ]
+  },
+  "persona": "privilege_gap_fppe",
+  "provider_id": "SYNTH-PROVIDER-106",
+  "screening_sources": {
+    "malpractice": [],
+    "npdb": {
+      "reachable": true,
+      "report": null
+    },
+    "oig_leie": {
+      "excluded": false,
+      "reachable": true
+    },
+    "state_actions": []
+  }
+}

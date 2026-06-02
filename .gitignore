@@ -1,0 +1,10 @@
+# Private working notes — not part of the published project.
+_private/
+
+# Synthetic data outputs / local artifacts
+*.sqlite
+*.db
+.env
+.env.*
+__pycache__/
+*.pyc

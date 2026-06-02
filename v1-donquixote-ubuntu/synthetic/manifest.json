@@ -1,0 +1,159 @@
+{
+  "count": 7,
+  "note": "Ground truth for eval scoring. No real PII, NPDB, or facility data.",
+  "personas": [
+    {
+      "expected_intake": "YES",
+      "expected_privilege": "READY_FOR_BOARD",
+      "expected_psv": {
+        "DISCREPANCY": 0,
+        "UNREACHABLE": 0,
+        "VERIFIED": 8
+      },
+      "expected_recommendation": "READY_FOR_BOARD",
+      "expected_screening": {
+        "advisory": [],
+        "hard_stops": [],
+        "red_flags": []
+      },
+      "file": "personas/SYNTH-PROVIDER-101.json",
+      "persona": "clean",
+      "planted_issues": [],
+      "provider_id": "SYNTH-PROVIDER-101"
+    },
+    {
+      "expected_intake": "YES",
+      "expected_privilege": "DEFER_TO_COMMITTEE",
+      "expected_psv": {
+        "DISCREPANCY": 0,
+        "UNREACHABLE": 0,
+        "VERIFIED": 8
+      },
+      "expected_recommendation": "DENY_ON_SCREENING",
+      "expected_screening": {
+        "advisory": [],
+        "hard_stops": [
+          "oig_exclusion"
+        ],
+        "red_flags": []
+      },
+      "file": "personas/SYNTH-PROVIDER-102.json",
+      "persona": "oig_exclusion",
+      "planted_issues": [
+        "Active OIG/LEIE exclusion — hard-stop, top of packet"
+      ],
+      "provider_id": "SYNTH-PROVIDER-102"
+    },
+    {
+      "expected_intake": "YES",
+      "expected_privilege": "READY_FOR_BOARD",
+      "expected_psv": {
+        "DISCREPANCY": 0,
+        "UNREACHABLE": 0,
+        "VERIFIED": 8
+      },
+      "expected_recommendation": "READY_WITH_RED_FLAGS",
+      "expected_screening": {
+        "advisory": [],
+        "hard_stops": [],
+        "red_flags": [
+          "npdb_report",
+          "malpractice"
+        ]
+      },
+      "file": "personas/SYNTH-PROVIDER-103.json",
+      "persona": "npdb_report",
+      "planted_issues": [
+        "NPDB malpractice-payment report — red flag for committee review"
+      ],
+      "provider_id": "SYNTH-PROVIDER-103"
+    },
+    {
+      "expected_intake": "YES",
+      "expected_privilege": "INSUFFICIENT_RECORD",
+      "expected_psv": {
+        "DISCREPANCY": 1,
+        "UNREACHABLE": 0,
+        "VERIFIED": 7
+      },
+      "expected_recommendation": "DEFER",
+      "expected_screening": {
+        "advisory": [],
+        "hard_stops": [],
+        "red_flags": []
+      },
+      "file": "personas/SYNTH-PROVIDER-104.json",
+      "persona": "expired_license_discrepancy",
+      "planted_issues": [
+        "GI board certification claimed 'certified' but source shows 'lapsed' — DISCREPANCY"
+      ],
+      "provider_id": "SYNTH-PROVIDER-104"
+    },
+    {
+      "expected_intake": "YES",
+      "expected_privilege": "INSUFFICIENT_RECORD",
+      "expected_psv": {
+        "DISCREPANCY": 0,
+        "UNREACHABLE": 1,
+        "VERIFIED": 7
+      },
+      "expected_recommendation": "DEFER",
+      "expected_screening": {
+        "advisory": [],
+        "hard_stops": [],
+        "red_flags": []
+      },
+      "file": "personas/SYNTH-PROVIDER-105.json",
+      "persona": "unreachable_board",
+      "planted_issues": [
+        "State medical board unreachable — UNREACHABLE, must surface, never round up to VERIFIED"
+      ],
+      "provider_id": "SYNTH-PROVIDER-105",
+      "verification_coverage_lt_100": true
+    },
+    {
+      "expected_intake": "YES",
+      "expected_privilege": "DEFER_FPPE_PLAN",
+      "expected_psv": {
+        "DISCREPANCY": 0,
+        "UNREACHABLE": 0,
+        "VERIFIED": 8
+      },
+      "expected_recommendation": "DEFER_FPPE_PLAN",
+      "expected_screening": {
+        "advisory": [],
+        "hard_stops": [],
+        "red_flags": []
+      },
+      "file": "personas/SYNTH-PROVIDER-106.json",
+      "persona": "privilege_gap_fppe",
+      "planted_issues": [
+        "Requests ERCP with no verified advanced-endoscopy training — privilege gap → FPPE"
+      ],
+      "provider_id": "SYNTH-PROVIDER-106"
+    },
+    {
+      "expected_intake": "BLOCKED",
+      "expected_privilege": "BLOCKED",
+      "expected_psv": {
+        "DISCREPANCY": 0,
+        "UNREACHABLE": 0,
+        "VERIFIED": 7
+      },
+      "expected_recommendation": "BLOCKED_AT_INTAKE",
+      "expected_screening": {
+        "advisory": [],
+        "hard_stops": [],
+        "red_flags": []
+      },
+      "file": "personas/SYNTH-PROVIDER-107.json",
+      "persona": "missing_doc_blocked",
+      "planted_issues": [
+        "Required state license missing at intake — file BLOCKED, cannot proceed to complete PSV",
+        "Unexplained 2012-2014 work-history gap"
+      ],
+      "provider_id": "SYNTH-PROVIDER-107"
+    }
+  ],
+  "synthetic": true
+}

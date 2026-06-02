@@ -1,0 +1,78 @@
+# V1 (Dulcinea C&P) services. Joins the existing Don Quixote `agent-net` at
+# runtime; the code stays self-contained in this repo. Ports 8120-8129 are
+# reserved for cp-* services (8110-8113 are taken by atg-* services on the host;
+# 8100/8108 BOB, 8585 message-bus, 8000 chromadb, 3000 langfuse).
+#
+# Bring up: docker compose -f v1-donquixote-ubuntu/docker-compose.yml up -d
+# (agent-net must already exist: `docker network create agent-net`)
+
+services:
+  cp-bus:
+    build: ./bus
+    container_name: cp-bus
+    restart: unless-stopped
+    environment:
+      CP_BUS_DB: /data/cp_bus.sqlite
+    volumes:
+      - cp-bus-data:/data
+    ports:
+      - "8120:8120"   # LAN/Tailscale only — no public ingress (CF Tunnel fronts the gate)
+    networks:
+      - agent-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:8120/health').status==200 else sys.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  cp-coordinator:
+    build: ./coordinator
+    container_name: cp-coordinator
+    restart: unless-stopped
+    environment:
+      CP_BUS_URL: http://cp-bus:8120
+      CP_NTFY_URL: http://ntfy/dulcinea-cp      # best-effort committee push (reuses host ntfy)
+      # The host ntfy enforces auth — set a token for delivery (else push is a no-op):
+      #   CP_NTFY_TOKEN: tk_xxx   (or pass via an env_file kept out of VCS)
+      CP_GATE_PUBLIC_URL: http://localhost:8122   # set to the host's LAN/Tailscale address for ntfy deep-links
+    depends_on:
+      cp-bus:
+        condition: service_healthy
+    ports:
+      - "8121:8121"   # LAN/Tailscale only — no public ingress
+    networks:
+      - agent-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:8121/health').status==200 else sys.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  cp-gate:
+    build: ./gate
+    container_name: cp-gate
+    restart: unless-stopped
+    environment:
+      CP_BUS_URL: http://cp-bus:8120
+    depends_on:
+      cp-bus:
+        condition: service_healthy
+    ports:
+      # The ONLY service intended to face committee members. Reachable on LAN/
+      # Tailscale; public access (if any) is fronted by Cloudflare Tunnel + Zero
+      # Trust OIDC at the edge — never a raw public port.
+      - "8122:8122"
+    networks:
+      - agent-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:8122/health').status==200 else sys.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  cp-bus-data:
+
+networks:
+  agent-net:
+    external: true
